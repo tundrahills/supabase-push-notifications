@@ -1,0 +1,2 @@
+# supabase-pwa-notifications
+
