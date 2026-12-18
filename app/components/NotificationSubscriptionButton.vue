@@ -19,5 +19,7 @@ const isSubscribed: Ref<boolean> = ref(true);
   align-items: center;
   padding: 0.5rem;
   line-height: 1;
+  aspect-ratio: 1 / 1;
+  max-width: 3rem;
 }
 </style>
