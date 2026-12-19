@@ -11,4 +11,10 @@ export default defineNuxtConfig({
   supabase: {
     redirect: false,
   },
+  runtimeConfig: {
+    vapidPrivateKey: "",
+    public: {
+      vapidPublicKey: "",
+    },
+  },
 });
