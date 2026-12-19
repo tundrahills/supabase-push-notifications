@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { sendPushNotification } = usePush();
+const toast = useToast();
 const notification = reactive({
   title: "",
   message: "",
@@ -7,11 +8,19 @@ const notification = reactive({
 });
 
 async function onSubmit() {
-  await sendPushNotification(
+  const errorMsg = await sendPushNotification(
     notification.title,
     notification.message,
     notification.supabaseServiceKey,
   );
+
+  if (errorMsg)
+    toast.add({
+      title: "Error",
+      description: `${errorMsg}`,
+      color: "error",
+      icon: "tabler:alert-circle",
+    });
 }
 </script>
 <template>

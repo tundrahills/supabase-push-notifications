@@ -105,7 +105,7 @@ export const usePush = () => {
     title: string,
     message: string,
     supabaseServiceKey: string,
-  ): Promise<void> {
+  ): Promise<string> {
     const { data, error } = await client.functions.invoke("send-push", {
       body: {
         messageTitle: title,
@@ -116,7 +116,7 @@ export const usePush = () => {
       },
     });
 
-    return;
+    return error;
   }
 
   return {
