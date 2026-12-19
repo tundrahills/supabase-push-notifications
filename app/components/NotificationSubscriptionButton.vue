@@ -30,6 +30,11 @@ const enableNotifications = async () => {
 };
 </script>
 <template>
-  <UButton :icon="icon" size="xl" class="" @click="enableNotifications" />
+  <UButton
+    :icon="icon"
+    size="xl"
+    class="justify-center"
+    @click="enableNotifications"
+  />
 </template>
 <style lang="css"></style>
