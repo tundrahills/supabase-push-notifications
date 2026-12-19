@@ -16,16 +16,25 @@ function onSubmit() {
 }
 </script>
 <template>
-  <div class="flex min-h-screen items-center justify-center">
+  <div class="flex-1 flex items-center justify-center">
     <UCard>
       <div class="flex">
         <div class="mt-auto mb-auto w-full">
-          <div>Notification button</div>
-          <NotificationSubscriptionButton class="w-full" />
+          <ol class="list-decimal space-y-2 pl-6">
+            <li>Enable notifications using the button in the top right</li>
+            <li>
+              Enter a title and message for your push notification using the
+              form to the right
+            </li>
+            <li>
+              Get the Supabase service key from the dashboard and paste it in
+              the field to the right
+            </li>
+          </ol>
         </div>
         <USeparator orientation="vertical" class="h-48 m-8" />
         <div class="mt-auto mb-auto w-full">
-          <UForm class="space-y-4 w-[80vh]" @submit="onSubmit">
+          <UForm class="space-y-4 min-w-[480px]" @submit="onSubmit">
             <UFormField label="Title" name="title" class="w-full">
               <UInput v-model="notification.title" class="w-full" />
             </UFormField>
