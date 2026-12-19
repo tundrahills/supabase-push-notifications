@@ -35,6 +35,7 @@ const enableNotifications = async () => {
     size="xl"
     class="justify-center"
     @click="enableNotifications"
+    loading-auto
   />
 </template>
 <style lang="css"></style>

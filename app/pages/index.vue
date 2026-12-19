@@ -1,14 +1,13 @@
 <script setup lang="ts">
-const { subscribe, unsubscribe, sendPushNotification, isSubscribed, isLoaded } =
-  usePush();
+const { sendPushNotification } = usePush();
 const notification = reactive({
   title: "",
   message: "",
   supabaseServiceKey: "",
 });
 
-function onSubmit() {
-  sendPushNotification(
+async function onSubmit() {
+  await sendPushNotification(
     notification.title,
     notification.message,
     notification.supabaseServiceKey,
@@ -34,7 +33,7 @@ function onSubmit() {
         </div>
         <USeparator orientation="vertical" class="h-48 m-8" />
         <div class="mt-auto mb-auto w-full">
-          <UForm class="space-y-4 min-w-[480px]" @submit="onSubmit">
+          <UForm class="space-y-4 min-w-120" @submit="onSubmit">
             <UFormField label="Title" name="title" class="w-full">
               <UInput v-model="notification.title" class="w-full" />
             </UFormField>
@@ -55,7 +54,13 @@ function onSubmit() {
               />
             </UFormField>
 
-            <UButton type="submit" class="float-right"> Submit </UButton>
+            <UButton
+              type="submit"
+              label="Submit"
+              loading-auto
+              class="float-right"
+            >
+            </UButton>
           </UForm>
         </div>
       </div>

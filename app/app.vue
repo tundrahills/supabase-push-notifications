@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ToasterProps } from "@nuxt/ui";
 const toaster: ToasterProps = {
-  position: "top-right",
+  position: "bottom-right",
 };
 </script>
 <template>
