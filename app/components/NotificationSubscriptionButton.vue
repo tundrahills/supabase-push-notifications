@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const toast = useToast();
 const { subscribe, unsubscribe, isSubscribed } = usePush();
+const icon = computed(() =>
+  isSubscribed.value ? "tabler:bell" : "tabler:bell-off",
+);
 
 const enableNotifications = async () => {
   if (isSubscribed.value) {
@@ -27,9 +30,6 @@ const enableNotifications = async () => {
 };
 </script>
 <template>
-  <UButton class="rounded-full" @click="enableNotifications">
-    <IconBell v-if="isSubscribed" />
-    <IconBellOff v-else />
-  </UButton>
+  <UButton :icon="icon" size="xl" class="" @click="enableNotifications" />
 </template>
 <style lang="css"></style>
