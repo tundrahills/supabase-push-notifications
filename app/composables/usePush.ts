@@ -1,8 +1,14 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import type { RuntimeConfig } from "nuxt/schema";
 
 export const usePush = () => {
   const client: SupabaseClient = useSupabaseClient();
+  const config: RuntimeConfig = useRuntimeConfig();
   const isSubscribed: Ref<boolean> = ref(false);
+
+  //////////////////////////////////////////////////////////////////////
+  // Public subscribe and unsubscribe to push notifications functions //
+  //////////////////////////////////////////////////////////////////////
 
   const subscribe = async () => {
     const swReg = await navigator.serviceWorker.register("/sw.js");
@@ -16,7 +22,8 @@ export const usePush = () => {
       return;
     }
 
-    const vapidPublicKey: string = useRuntimeConfig().public.vapidPublicKey;
+    const vapidPublicKey: string = config.public.vapidPublicKey;
+    console.log(vapidPublicKey);
     const convertedKey = urlBase64ToUint8Array(vapidPublicKey);
     const newSubscription = await swReg.pushManager.subscribe({
       userVisibleOnly: true,
@@ -35,6 +42,36 @@ export const usePush = () => {
     await saveSubscription(endpoint, p256dh, auth);
   };
 
+  const unsubscribe = async () => {
+    const swReg = await navigator.serviceWorker.ready;
+    const subscription = await swReg.pushManager.getSubscription();
+    if (!subscription) {
+      console.log("Push subscription not found");
+      isSubscribed.value = false;
+      return;
+    }
+    const unsubscribed = await subscription.unsubscribe();
+    if (unsubscribed) {
+      isSubscribed.value = false;
+      console.log("Push subscription removed");
+    } else {
+      console.warn("Failed to unsubscribe from push");
+    }
+
+    // Unregister the service worker because the user shouldn't receive notifications anymore
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    for (const reg of registrations) {
+      if (reg.active?.scriptURL.endsWith("/sw.js")) {
+        await reg.unregister();
+        console.log("Unregistered /sw.js service worker.");
+      }
+    }
+  };
+
+  //////////////////////////////////////////////////////////////////////
+  //                      Database functions                          //
+  //////////////////////////////////////////////////////////////////////
+
   async function saveSubscription(
     endpoint: string,
     p256dh: string,
@@ -43,15 +80,15 @@ export const usePush = () => {
     const { error } = await client.from("notification_subscriptions").insert([
       {
         endpoint: endpoint,
-        p2q56dh: p256dh,
+        p256dh: p256dh,
         auth: auth,
-        user_id: null,
       },
     ]);
   }
 
   return {
     subscribe,
-    saveSubscription,
+    unsubscribe,
+    isSubscribed,
   };
 };

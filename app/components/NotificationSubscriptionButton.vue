@@ -1,25 +1,35 @@
 <script setup lang="ts">
-const isSupported: Ref<boolean> = ref(true);
-const isSubscribed: Ref<boolean> = ref(true);
+const toast = useToast();
+const { subscribe, unsubscribe, isSubscribed } = usePush();
+
+const enableNotifications = async () => {
+  if (isSubscribed.value) {
+    try {
+      await unsubscribe();
+    } catch (err) {
+      toast.add({ title: "Failed to unsubscribe from notifications" + err });
+      return;
+    }
+    toast.add({ title: "You have unsubscribed from notifications." });
+    return;
+  }
+  try {
+    await subscribe();
+    if (isSubscribed.value) {
+      toast.add({ title: "You have subscribed to notifications." });
+      return;
+    } else {
+      toast.add({ title: "Failed to subscribe to notifications." });
+    }
+  } catch (err) {
+    console.error("Subscription failed:", err);
+  }
+};
 </script>
 <template>
-  <button
-    class="subscribe-button"
-    v-if="isSupported"
-    color="blue"
-    @click="isSubscribed = !isSubscribed"
-  >
+  <UButton class="rounded-full" @click="enableNotifications">
     <IconBell v-if="isSubscribed" />
     <IconBellOff v-else />
-  </button>
+  </UButton>
 </template>
-<style lang="css">
-.subscribe-button {
-  justify-content: center;
-  align-items: center;
-  padding: 0.5rem;
-  line-height: 1;
-  aspect-ratio: 1 / 1;
-  max-width: 3rem;
-}
-</style>
+<style lang="css"></style>
