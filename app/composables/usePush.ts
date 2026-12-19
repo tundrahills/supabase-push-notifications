@@ -7,6 +7,18 @@ export const usePush = () => {
   const isSubscribed: Ref<boolean> = ref(false);
 
   //////////////////////////////////////////////////////////////////////
+  // Check if /sw.js is running because notifs don't work without it  //
+  //////////////////////////////////////////////////////////////////////
+
+  if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+    navigator.serviceWorker.ready
+      .then((reg) => reg.pushManager.getSubscription())
+      .then((sub) => {
+        isSubscribed.value = !!sub;
+      });
+  }
+
+  //////////////////////////////////////////////////////////////////////
   // Public subscribe and unsubscribe to push notifications functions //
   //////////////////////////////////////////////////////////////////////
 
@@ -86,9 +98,31 @@ export const usePush = () => {
     ]);
   }
 
+  //////////////////////////////////////////////////////////////////////
+  //                      Supabase functions                          //
+  //////////////////////////////////////////////////////////////////////
+  async function sendPushNotification(
+    title: string,
+    message: string,
+    supabaseServiceKey: string,
+  ): Promise<void> {
+    const { data, error } = await client.functions.invoke("send-push", {
+      body: {
+        messageTitle: title,
+        messageBody: message,
+      },
+      headers: {
+        Authorization: `Bearer ${supabaseServiceKey}`,
+      },
+    });
+
+    return;
+  }
+
   return {
     subscribe,
     unsubscribe,
+    sendPushNotification,
     isSubscribed,
   };
 };

@@ -1,14 +1,18 @@
 <script setup lang="ts">
-const title: Ref<string> = ref("");
-const message: Ref<string> = ref("");
-
+const { subscribe, unsubscribe, sendPushNotification, isSubscribed, isLoaded } =
+  usePush();
 const notification = reactive({
-  title: undefined,
-  message: undefined,
+  title: "",
+  message: "",
+  supabaseServiceKey: "",
 });
 
 function onSubmit() {
-  return;
+  sendPushNotification(
+    notification.title,
+    notification.message,
+    notification.supabaseServiceKey,
+  );
 }
 </script>
 <template>
@@ -27,8 +31,16 @@ function onSubmit() {
             </UFormField>
 
             <UFormField label="Message" name="Message" class="w-full">
+              <UInput v-model="notification.message" class="w-full" />
+            </UFormField>
+
+            <UFormField
+              label="Supabase Service Key"
+              name="SupabaseServiceKey"
+              class="w-full"
+            >
               <UInput
-                v-model="notification.message"
+                v-model="notification.supabaseServiceKey"
                 type="password"
                 class="w-full"
               />
@@ -39,6 +51,5 @@ function onSubmit() {
         </div>
       </div>
     </UCard>
-    <Placeholder class="h-32" />
   </div>
 </template>
