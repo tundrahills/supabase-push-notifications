@@ -1,10 +1,22 @@
 <script setup lang="ts">
 const { sendPushNotification } = usePush();
+import { useClipboard } from "@vueuse/core";
+const { copy, copied } = useClipboard();
 const toast = useToast();
 const notification = reactive({
   title: "",
   message: "",
   supabaseServiceKey: "",
+});
+const curl = computed(() => {
+  return `curl 'http://localhost:54321/functions/v1/send-push' \
+  --compressed \
+  -X POST \
+  -H 'Accept: */*' \
+  -H 'authorization: Bearer ${notification.supabaseServiceKey}' \
+  -H 'content-type: application/json' \
+  --data-raw '{"messageTitle":"${notification.title}","messageBody":"${notification.message}"}'
+`;
 });
 
 async function onSubmit() {
@@ -21,6 +33,15 @@ async function onSubmit() {
       color: "error",
       icon: "tabler:alert-circle",
     });
+}
+
+function copyCurl() {
+  copy(curl.value);
+  toast.add({
+    title: "Info",
+    description: "cURL request copied to keyboard",
+    color: "success",
+  });
 }
 </script>
 <template>
@@ -62,14 +83,21 @@ async function onSubmit() {
                 class="w-full"
               />
             </UFormField>
-
-            <UButton
-              type="submit"
-              label="Submit"
-              loading-auto
-              class="float-right"
-            >
-            </UButton>
+            <div class="flex justify-end space-x-2">
+              <UButton
+                @click="copyCurl"
+                color="neutral"
+                variant="outline"
+                label="Copy cURL"
+                class="float-right"
+              />
+              <UButton
+                type="submit"
+                label="Submit"
+                loading-auto
+                class="float-right"
+              />
+            </div>
           </UForm>
         </div>
       </div>
