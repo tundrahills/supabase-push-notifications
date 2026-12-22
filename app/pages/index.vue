@@ -46,13 +46,13 @@ function copyCurl() {
 </script>
 <template>
   <div
-    class="sm:flex-1 flex flex-col sm:justify-center sm:mx-[200px] sm:items-center h-full p-4 sm:p-0"
+    class="sm:flex-1 flex flex-col sm:justify-center sm:mx-[80px] xl:mx-[200px] sm:items-center h-full p-4 sm:p-0"
   >
     <div
-      class="flex flex-col sm:block sm:max-w-[1920px] w-full h-full sm:h-auto"
+      class="border bg-white rounded-xl p-6 border-gray-200 flex flex-col sm:block sm:max-w-[1920px] w-full h-full sm:h-auto"
     >
       <div class="flex flex-col sm:flex-row sm:w-full">
-        <ol class="list-decimal space-y-2 pl-6 sm:my-auto sm:w-1/2">
+        <ol class="list-decimal text-md space-y-2 pl-6 sm:my-auto sm:w-2/5">
           <li>Enable notifications using the button in the top right</li>
           <li>
             Enter a title and message for your push notification in the
@@ -65,7 +65,7 @@ function copyCurl() {
         </ol>
         <USeparator orientation="vertical" class="h-48 m-8 hidden sm:inline" />
         <USeparator orientation="horizontal" class="sm:hidden py-5" />
-        <UForm class="space-y-4 sm:my-auto sm:w-1/2" @submit="onSubmit">
+        <UForm class="space-y-4 sm:my-auto sm:w-3/5" @submit="onSubmit">
           <UFormField label="Title" name="title" class="w-full">
             <UInput v-model="notification.title" class="w-full" />
           </UFormField>
