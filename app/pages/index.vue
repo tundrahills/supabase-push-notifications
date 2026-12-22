@@ -45,66 +45,61 @@ function copyCurl() {
 }
 </script>
 <template>
-  <div class="sm:flex-1 flex justify-center sm:items-center h-full">
-    <div class="flex flex-col sm:flex-row h-full p-4">
-      <div class="mt-auto mb-auto w-full">
-        <ol class="list-decimal space-y-2 pl-6">
-          <li>Enable notifications using the button in the top right</li>
-          <li>
-            Enter a title and message for your push notification in the
-            <b>Title</b> and <b>Message</b> fields
-          </li>
-          <li>
-            Get the Supabase service key from the dashboard and paste it in the
-            <b>Supabase Service Key</b> field
-          </li>
-        </ol>
-      </div>
-      <USeparator orientation="vertical" class="h-48 m-8 hidden" />
+  <div
+    class="sm:flex-1 flex flex-col sm:justify-center sm:items-center h-full p-4 sm:p-20"
+  >
+    <div class="flex flex-col sm:flex-row sm:w-full sm:my-auto">
+      <ol class="list-decimal space-y-2 pl-6 sm:my-auto">
+        <li>Enable notifications using the button in the top right</li>
+        <li>
+          Enter a title and message for your push notification in the
+          <b>Title</b> and <b>Message</b> fields
+        </li>
+        <li>
+          Get the Supabase service key from the dashboard and paste it in the
+          <b>Supabase Service Key</b> field
+        </li>
+      </ol>
+      <USeparator orientation="vertical" class="h-48 m-8 hidden sm:inline" />
       <USeparator orientation="horizontal" class="sm:hidden py-5" />
-      <div class="mt-auto mb-auto w-full h-full">
-        <UForm
-          class="flex flex-col space-y-4 sm:min-w-120 h-full"
-          @submit="onSubmit"
+      <UForm class="space-y-4 sm:w-full sm:my-auto" @submit="onSubmit">
+        <UFormField label="Title" name="title" class="w-full">
+          <UInput v-model="notification.title" class="w-full" />
+        </UFormField>
+
+        <UFormField label="Message" name="Message" class="w-full">
+          <UInput v-model="notification.message" class="w-full" />
+        </UFormField>
+
+        <UFormField
+          label="Supabase Service Key"
+          name="SupabaseServiceKey"
+          class="w-full"
         >
-          <UFormField label="Title" name="title" class="w-full">
-            <UInput v-model="notification.title" class="w-full" />
-          </UFormField>
-
-          <UFormField label="Message" name="Message" class="w-full">
-            <UInput v-model="notification.message" class="w-full" />
-          </UFormField>
-
-          <UFormField
-            label="Supabase Service Key"
-            name="SupabaseServiceKey"
+          <UInput
+            v-model="notification.supabaseServiceKey"
+            type="password"
             class="w-full"
-          >
-            <UInput
-              v-model="notification.supabaseServiceKey"
-              type="password"
-              class="w-full"
-            />
-          </UFormField>
-          <div class="flex justify-end space-x-2 mt-auto">
-            <UButton
-              @click="copyCurl"
-              color="neutral"
-              variant="outline"
-              label="Copy cURL"
-              class="float-right"
-              size="lg"
-            />
-            <UButton
-              type="submit"
-              label="Submit"
-              loading-auto
-              class="float-right"
-              size="lg"
-            />
-          </div>
-        </UForm>
-      </div>
+          />
+        </UFormField>
+      </UForm>
+    </div>
+    <div class="flex justify-end space-x-2 ml-auto mt-auto sm:mt-0">
+      <UButton
+        @click="copyCurl"
+        color="neutral"
+        variant="outline"
+        label="Copy cURL"
+        class="float-right"
+        size="lg"
+      />
+      <UButton
+        type="submit"
+        label="Submit"
+        loading-auto
+        class="float-right"
+        size="lg"
+      />
     </div>
   </div>
 </template>
