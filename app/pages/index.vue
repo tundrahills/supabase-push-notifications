@@ -45,9 +45,9 @@ function copyCurl() {
 }
 </script>
 <template>
-  <div class="flex-1 flex items-center justify-center">
+  <div class="flex-1 flex justify-center sm:items-center">
     <UCard>
-      <div class="flex">
+      <div class="flex flex-col sm:flex-row">
         <div class="mt-auto mb-auto w-full">
           <ol class="list-decimal space-y-2 pl-6">
             <li>Enable notifications using the button in the top right</li>
@@ -61,9 +61,10 @@ function copyCurl() {
             </li>
           </ol>
         </div>
-        <USeparator orientation="vertical" class="h-48 m-8" />
+        <USeparator orientation="vertical" class="h-48 m-8 hidden" />
+        <USeparator orientation="horizontal" class="sm:hidden" />
         <div class="mt-auto mb-auto w-full">
-          <UForm class="space-y-4 min-w-120" @submit="onSubmit">
+          <UForm class="space-y-4 sm:min-w-120" @submit="onSubmit">
             <UFormField label="Title" name="title" class="w-full">
               <UInput v-model="notification.title" class="w-full" />
             </UFormField>
