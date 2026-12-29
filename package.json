@@ -1,5 +1,5 @@
 {
-  "name": "supabase-pwa-notifications",
+  "name": "supabase-push-notifications",
   "type": "module",
   "private": true,
   "scripts": {
