@@ -1,6 +1,8 @@
-# supabase-pwa-notifications
+# Supabase Push Notifications
 
 A project that uses Nuxt 4 and Supabase to demonstrate standalone push notifications, for PWAs and other such use cases.
+
+![Demo](./public/demo.gif)
 
 ## Prerequisites
 
@@ -34,16 +36,7 @@ This should hopefully go smoothly, but in case it doesn't you can refer to the [
 
 ### Environment Variables
 
-Now you should create a two .env files and set the environment variables:
-
-| Variable                       | Location                   | Description                                                                                                                                       |
-| ------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NUXT_PUBLIC_SUPABASE_KEY`     | `/.env`                    | Can be copied from dashboard in Supabase studio (or in console output) by searching "Get API Keys..." then under "Copy publishable key"           |
-| `NUXT_PUBLIC_SUPABASE_URL`     | `/.env`                    | This is the project URL, not Studio. You can usually find it in the console output after starting Supabase; it's usually port 54321 on localhost. |
-| `NUXT_VAPID_PRIVATE_KEY`       | `/.env`                    | Obtained by running `npx web-push generate-vapid-keys` in terminal.                                                                               |
-| `NUXT_PUBLIC_VAPID_PUBLIC_KEY` | `/.env`                    | Obtained by running `npx web-push generate-vapid-keys` in terminal.                                                                               |
-| `VAPID_PRIVATE_KEY`            | `/supabase/functions/.env` | Same as NUXT_VAPID_PRIVATE_KEY                                                                                                                    |
-| `VAPID_PUBLIC_KEY`             | `/supabase/functions/.env` | Same as NUXT_VAPID_PUBLIC_KEY                                                                                                                     |
+Create two .env files and configure the environment variables following the instructions in `./.env.example` and `./supabase/functions/.env.example`. Your two `.env` files should each be placed in their respective directory, as shown by the example `.env.example` files.
 
 ### Running the apps
 
@@ -62,7 +55,7 @@ related to Supabase. For some advice on solving these, check the [Debugging](##D
 
 ## Usage
 
-The basic idea behind this project is these things:
+The basic idea behind this project are these things:
 
 1. A **composable** [usePush](./app/composables/usePush.ts) which handles subscriptions, unsubscriptions, and push subscription data to Supabase
 2. A **table in Supabase** which stores _endpoint_, _p256dh_, _auth_ required for Subscriptions to function
